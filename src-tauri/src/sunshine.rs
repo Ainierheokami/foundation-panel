@@ -1288,6 +1288,7 @@ pub fn create_transfer_https_client() -> Result<reqwest::Client, String> {
     );
     reqwest::Client::builder()
         .danger_accept_invalid_certs(true)
+        .no_proxy()
         .redirect(reqwest::redirect::Policy::none())
         .connect_timeout(std::time::Duration::from_millis(3000))
         .read_timeout(TRANSFER_READ_TIMEOUT)
